@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<meta name="format-detection" content="telephone=no">
+<title>Jacobs Travels: overnight sleeper bus tickets in Kerala</title>
+<meta name="description" content="Overnight AC sleeper from Changanassery to Vellarikundu and back, through Kottayam, Ernakulam, Thrissur, Kozhikode and Kannur. See both decks and every price before you choose.">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/glass.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#book" aria-label="Jacobs Travels, home">
+      <svg viewBox="36 12 48 48" width="38" height="38" aria-hidden="true"><path fill="#D7263D" d="m60 14 4.5 17.5L60 36l-4.5-4.5z"/><path fill="#F4B400" d="m82 36-17.5 4.5L60 36l4.5-4.5z"/><path fill="var(--logo-blue)" d="m60 58-4.5-17.5L60 36l4.5 4.5z"/><path fill="var(--ink)" d="m38 36 17.5-4.5L60 36l-4.5 4.5z"/></svg>
+      <span>Jacobs Travels</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#book">Home</a><a href="#manage">Manage Bookings</a><a href="#gallery">Gallery</a><a href="#about-us">About Us</a><a href="#contact">Contact</a><a href="#rewards" data-show="rewards">Rewards</a><a href="#help">Help</a>
+      <a class="call" href="tel:+919061000277">90610 00277</a>
+    </nav>
+  </div>
+</header>
+<p class="sample-note" id="sample-note" hidden>Preview with sample data. No real tickets.</p>
+
+<main id="main" tabindex="-1">
+  <!-- Home is plain HTML so it can be read before, or without, JavaScript -->
+  <section id="view-home">
+    <div class="hero">
+      <!-- Festive picture. Set it with its dates in js/config.js; the drawn coach comes back when none is running. -->
+      <picture class="festival" id="festival" hidden></picture>
+      <div class="wrap hero-top"><h1 id="headline">Kerala’s No. 1 trusted service</h1><p class="direct" id="direct" hidden></p></div>
+      <div id="scene"></div>
+      <div class="hero-foot">
+        <div class="wrap">
+          <form class="search" id="search" novalidate>
+            <div class="tripbox">
+              <label class="field cell">From<select id="from" name="from"></select></label>
+              <button class="swap" type="button" id="swap" aria-label="Swap from and to"></button>
+              <label class="field cell">To<select id="to" name="to"></select></label>
+              <div class="cell when">
+                <label class="field">Date of Journey<input id="date" name="date" type="date" required></label>
+                <div class="quick" role="group" aria-label="Quick dates" id="quick"></div>
+              </div>
+            </div>
+            <label class="switch women"><span><b>Booking for Women</b></span><input type="checkbox" role="switch" id="women"></label>
+            <p class="error" id="search-error" role="alert"></p>
+            <button class="btn" type="submit">Search Buses</button>
+          </form>
+          <!-- Links work without JavaScript; js/config.js holds the numbers and addresses. -->
+          <div class="others" id="others">
+            <p id="others-h">Or book another way</p>
+            <ul aria-labelledby="others-h">
+              <li><a class="way" data-way="whatsapp" href="https://wa.me/919061000277"><i class="brand"><img src="img/whatsapp.svg" alt="" width="24" height="24"></i>WhatsApp</a></li>
+              <li><a class="way" data-way="phone" href="tel:+919061000277"><i class="brand" data-icon="phone"></i><span>Call <span class="num">90610 00277</span></span></a></li>
+              <li><a class="way" data-way="redbus" href="https://www.redbus.in/travels/jacobs-travels"><i class="brand"><img src="img/redbus.webp" alt="" width="32" height="21"></i>redBus</a></li>
+              <li><a class="way" data-way="makemytrip" href="https://www.makemytrip.com/bus-tickets/ernakulam-vellarikundu-kerala-bus-ticket-booking.html"><i class="brand"><img src="img/makemytrip.webp" alt="" width="36" height="36"></i>MakeMyTrip</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="times" aria-labelledby="times-h">
+      <div class="wrap band">
+        <div class="times-head">
+          <div><h2 id="times-h">Where the bus stops, and when</h2><p class="lead">Every night from Changanassery to Vellarikundu, and from Vellarikundu to Changanassery.</p></div>
+          <div class="segmented" role="group" aria-label="Direction" id="dir">
+            <button type="button" data-dir="north" aria-pressed="true">To Vellarikundu</button>
+            <button type="button" data-dir="south" aria-pressed="false">To Changanassery</button>
+          </div>
+        </div>
+        <div class="route-grid">
+          <figure class="route">
+            <svg id="route-map" viewBox="0 0 400 590" role="img" aria-label="Map of the bus route"></svg>
+          </figure>
+          <div>
+            <button type="button" class="btn quiet wide more" data-act="stops" id="more" aria-expanded="false" aria-controls="stops">See All Stops and Times</button>
+            <div class="stops" id="stops"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="along" aria-labelledby="along-h">
+      <div class="wrap along-head">
+        <div><h2 id="along-h">Your town is on the way</h2><p class="lead">Tap a stop to start your trip there.</p></div>
+        <button type="button" class="btn quiet pause" data-act="pause" id="pause" aria-pressed="false">Pause</button>
+      </div>
+      <div id="belts"></div>
+    </section>
+
+    <section class="wrap band why" aria-labelledby="why-h">
+      <div class="why-intro"><div><h2 id="why-h">Why travel with Jacobs</h2><p>You know your berth, your stop and your price before you pay.</p></div><div id="why-art"></div></div>
+      <ul class="why-list" id="why-list"></ul>
+    </section>
+
+    <section class="wrap band offers" id="offers" aria-labelledby="offers-h" hidden>
+      <h2 id="offers-h">Pay less for the same night</h2>
+      <div class="deals" id="deals"></div>
+      <p class="fine" id="offers-note"></p>
+    </section>
+
+    <section class="wrap band sleep" aria-labelledby="sleep-h">
+      <div>
+        <h2 id="sleep-h">32 berths, four ways to sleep</h2>
+        <p class="lead">Every coach is an AC sleeper with one berth on the left of the aisle and two on the right, on two decks. You pick the exact berth.</p>
+        <p class="fine" id="sleep-note"></p>
+      </div>
+      <div class="cross" id="cross"></div>
+      <div class="coachcards" id="coach-home"></div>
+    </section>
+
+    <section class="wrap band refund" aria-labelledby="refund-h">
+      <div class="refund-head"><h2 id="refund-h">Cancel early, get more back</h2><a class="btn quiet" href="#manage">Find My Booking</a></div>
+      <ul class="back-list" id="refund-list"></ul>
+      <p class="fine">Counted from the time the bus leaves your own stop.</p>
+    </section>
+
+    <section class="reviews" id="reviews" aria-labelledby="reviews-h" hidden>
+      <div class="wrap band"><h2 id="reviews-h">What passengers say</h2><p class="lead" id="reviews-note"></p><div id="reviews-body"></div></div>
+    </section>
+  </section>
+  <section id="view" hidden></section>
+  <noscript><p class="wrap">To book without JavaScript, call Jacobs Travels on 90610 00277.</p></noscript>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <h2>Contact</h2>
+      <address>Jacobs Travels<br>Annikadu East, Pallickathodu<br>Kottayam, Kerala 686503<br><a href="tel:+919562145220">95621 45220</a><br><a href="mailto:jacobstravels3874@gmail.com">jacobstravels3874@gmail.com</a></address>
+    </div>
+    <nav aria-labelledby="links-h">
+      <h2 id="links-h">Quick Links</h2>
+      <div class="foot-links">
+        <ul><li><a href="#offers">Offers</a></li><li><a href="#contact">Contact</a></li><li><a href="#schedules">Schedules</a></li><li><a href="#agent-login">Agent Login</a></li><li><a href="#confirm-phone-booking">Confirm Phone Booking</a></li></ul>
+        <ul><li><a href="#gallery">Gallery</a></li><li><a href="#testimonials">Testimonials</a></li><li><a href="#privacy-policy">Privacy Policy</a></li><li><a href="#agent-registration">Agent Registration</a></li><li><a href="#contact-us">Contact Us</a></li></ul>
+        <ul><li><a href="#about-us">About Us</a></li><li><a href="#feedback">Feedback</a></li><li><a href="#terms-and-conditions">Terms &amp; Conditions</a></li><li><a href="#faqs">FAQs</a></li><li><a href="https://jaco.trackingo.in/live_track">Track the Bus</a></li></ul>
+      </div>
+    </nav>
+  </div>
+  <p class="wrap copy">© <span id="year">2026</span> All rights reserved. Jacobs Travels</p>
+</footer>
+
+<nav class="tabs" aria-label="Main, mobile"><a href="#book" data-icon="home">Home</a><a href="#manage" data-icon="ticket" aria-label="Manage Bookings">Bookings</a><a href="#gallery" data-icon="photo">Gallery</a><a href="#about-us" data-icon="info">About Us</a><a href="#contact" data-icon="phone">Contact</a></nav>
+<div class="buybar" id="buybar" hidden></div>
+<dialog id="dialog"></dialog>
+<p class="sr" id="live" aria-live="polite"></p>
+
+<script src="js/config.js"></script>
+<script src="js/route-data.js"></script>
+<script src="js/sample-data.js"></script>
+<script src="js/bitla.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/art.js"></script>
+<script src="js/legal.js"></script>
+<script src="js/pages.js"></script>
+<script src="js/app.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/chat.js"></script>
+</body>
+</html>

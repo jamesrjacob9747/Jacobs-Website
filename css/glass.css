@@ -1,0 +1,136 @@
+/* Glass controls. Loaded after app.css, so removing this file and js/glass.js returns the plain look.
+   Two materials, and the difference matters for speed:
+     floating = real blur of the page behind it. Only for things that float: header, tab bar, price bar, calendar, dialogs, toast.
+     inline   = a plain solid tint with a thin edge. For buttons inside the page, where there is nothing behind them to show.
+   Only transform and opacity move, so animation stays off the main thread. Touch answers in 80 ms, release springs back. */
+:root {
+  --spring: cubic-bezier(.3, 1.3, .5, 1); --smooth: cubic-bezier(.22, 1, .36, 1);
+  --blur: blur(20px) saturate(1.6);
+  --g-bar: #ffffffd1; --g-sheet: #fafbfdd9; --g-inline: #f0f1f3; --g-hover: #e4e7ec; --g-lens: #fff; --g-line: #0a1c3d1f; --g-top: #ffffffe6; --g-glow: #ffffff8c;
+  --g-rim: inset 0 0 0 1px var(--g-line), inset 0 1.5px 1px -.5px var(--g-top);
+  --g-lift: 0 10px 30px #0a1c3d2e, 0 2px 6px #0a1c3d1a;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, .043, .147, .281, .424, .56, .682, .785, .867, .929, .975, 1.006, 1.025, 1.035, 1.038, 1.037, 1.034, 1.029, 1.024, 1.018, 1.013, 1.009, 1.006, 1.003, 1);
+    --smooth: linear(0, .042, .136, .251, .368, .478, .575, .658, .727, .784, .831, .868, .897, .921, .939, .953, .964, .973, .979, .984, .988, .991, .995, 1);
+  }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) { --g-bar: #152a4dc7; --g-sheet: #202328e0; --g-inline: #2a2d32; --g-hover: #363a41; --g-lens: #ffffff1a; --g-line: #ffffff24; --g-top: #ffffff3d; --g-glow: #ffffff3d; --g-lift: 0 10px 30px #0009, 0 2px 6px #0006; } }
+:root[data-theme=dark] { --g-bar: #152a4dc7; --g-sheet: #202328e0; --g-inline: #2a2d32; --g-hover: #363a41; --g-lens: #ffffff1a; --g-line: #ffffff24; --g-top: #ffffff3d; --g-glow: #ffffff3d; --g-lift: 0 10px 30px #0009, 0 2px 6px #0006; }
+
+/* ---------- Floating glass ---------- */
+.cal, .top { --g-inline: #6b7a901f; --g-hover: #6b7a9033; }
+.top, .toast, dialog { -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.top { background: var(--g-bar); border-bottom-color: var(--g-line); }
+/* Home: clear over the banner, then a deeper blue once the page moves, so the words stay readable over anything. */
+.home .top { --ink: #fff; --link: #fff; --logo-blue: #8db6f2; --panel: #ffffff1f; background: none; border-bottom-color: #ffffff24; transition: border-color .2s; }
+.home .top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0a1c3dc7; opacity: .12; transition: opacity .25s; } .home.moved .top::before { opacity: 1; } .home:not(.moved) .top { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+dialog { background: var(--g-sheet); border-radius: 28px; box-shadow: var(--g-rim), var(--g-lift); }
+.toast { border-radius: 24px; box-shadow: var(--g-lift); transition: opacity .2s, transform .4s var(--spring), visibility .2s; }
+
+/* ---------- Buttons ---------- */
+.btn, .chip, .swap, .x, .strip button, .segmented, .segmented button { position: relative; border-radius: 99px; }
+.btn, .chip, .swap, .x, .strip button, .way, .type, .brow, .berth, .service, .askbtn, .linkbtn, .back, .tabs a, .datebtn, .cal button { -webkit-tap-highlight-color: transparent; transition: transform .45s var(--spring), background-color .2s, box-shadow .2s, color .2s, opacity .2s; }
+.btn:active, .chip:active, .strip button:active { transform: scale(.955); transition-duration: .08s; }
+.swap:active, .x:active, .cal .nav-m:active { transform: scale(.88); transition-duration: .08s; }
+.way:active, .type:active, .brow:active, .service:active, .datebtn:active, .berth:not(:disabled):active { transform: scale(.975); transition-duration: .08s; }
+:disabled:active { transform: none !important; }
+/* Light under the finger. js/glass.js sets the point that was touched. */
+.btn, .chip, .swap, .x, .strip button { overflow: hidden; }
+.btn::after, .chip::after, .swap::after, .x::after, .strip button::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(circle 110px at var(--px, 50%) var(--py, 0%), var(--g-glow), transparent); }
+.btn:active::after, .chip:active::after, .swap:active::after, .x:active::after, .strip button:active::after { opacity: 1; transition-duration: .05s; }
+
+.btn { background: linear-gradient(#ffffff14, #fff0 55%) var(--press); box-shadow: inset 0 0 0 1px #ffffff1f, inset 0 1.5px 1px -.5px #ffffff80, 0 4px 14px #1b4f9c40; }
+.btn:hover { filter: none; }
+.btn.danger { background-color: var(--red-fill); box-shadow: inset 0 0 0 1px #ffffff1f, inset 0 1.5px 1px -.5px #ffffff80; }
+.btn.quiet { background: var(--g-inline); box-shadow: var(--g-rim); }
+.btn:disabled, .deal .btn:disabled { background: var(--taken); box-shadow: inset 0 0 0 1px var(--g-line); }
+.chip { background-color: var(--g-inline); border-color: transparent; box-shadow: var(--g-rim); }
+.chip[aria-pressed=true], .strip [aria-pressed=true] { background-color: var(--mine); border-color: transparent; box-shadow: inset 0 0 0 1px #0000001a, inset 0 1.5px 1px -.5px #fffc, 0 3px 10px #f4b40059; }
+.swap { background: var(--g-inline); box-shadow: var(--g-rim); } .swap .icon { transition: rotate .5s var(--spring); }
+.x { box-shadow: none; } .ask .x, .cal .x { background: var(--g-inline); box-shadow: var(--g-rim); }
+@media (hover: hover) { .btn:not(.quiet, .danger, :disabled):hover { background-color: color-mix(in srgb, var(--press), #fff 9%); } .btn.quiet:hover, .chip:not([aria-pressed=true]):hover, .swap:not(:disabled):hover, .strip button:not([aria-pressed=true]):hover { background-color: var(--g-hover); } .x:hover { background: var(--g-inline); } }
+
+.strip { gap: 8px; padding-block: 4px 10px; margin-block: 16px 10px; } .strip button { border-radius: 20px; background-color: var(--g-inline); box-shadow: var(--g-rim); }
+.type { background: var(--g-inline); border-color: transparent; border-radius: 18px; box-shadow: var(--g-rim); } .type[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--press); }
+.amen li { border-radius: 99px; padding: 6px 16px 6px 6px; } .amen .icon { box-sizing: border-box; width: 36px; height: 36px; padding: 8px; border-radius: 50%; color: var(--link); background: var(--g-inline); box-shadow: var(--g-rim); }
+
+.tile { border-radius: 16px !important; background-image: linear-gradient(#ffffff38, #fff0 60%); box-shadow: inset 0 0 0 1px #ffffff24, inset 0 1.5px 1px -.5px #ffffffa6, 0 6px 16px #1b4f9c40; }
+
+/* Other ways to book. They sit on the night sky, so the glass has something behind it. */
+.way { background: linear-gradient(#ffffff2e, #ffffff12); box-shadow: inset 0 0 0 1px #ffffff33, inset 0 1.5px 1px -.5px #ffffff8c, 0 6px 18px #0a1c3d40; }
+@media (hover: hover) { .way:hover { background-color: #ffffff1f; } }
+
+/* The chosen half slides like one piece of glass */
+.segmented { background: var(--g-inline); box-shadow: var(--g-rim); display: inline-grid; grid-template-columns: 1fr 1fr; } .segmented button { background: none; border-radius: 99px; }
+.segmented button[aria-pressed=true] { background: var(--g-lens); box-shadow: 0 2px 8px #0a1c3d24, inset 0 0 0 1px var(--g-line); }
+@supports selector(:has(a)) {
+  .segmented button[aria-pressed=true] { background: none; box-shadow: none; }
+  .segmented::before { content: ""; position: absolute; inset: 3px 50% 3px 3px; border-radius: 99px; background: var(--g-lens); box-shadow: 0 2px 8px #0a1c3d24, inset 0 0 0 1px var(--g-line); transition: transform .45s var(--spring); }
+  .segmented:has(button:last-child[aria-pressed=true])::before { transform: translateX(100%); }
+}
+.switch input { box-shadow: inset 0 1px 3px #0003; transition: background-color .25s; } .switch input::after { box-shadow: 0 2px 6px #0004, inset 0 0 0 .5px #0001; transition: transform .45s var(--spring); }
+.switch input:active::after { transform: scale(1.14); transition-duration: .1s; } .switch input:checked:active::after { transform: translateX(20px) scale(1.14); }
+
+/* Keep each control's own shape when it is focused from the keyboard */
+:is(.btn, .chip, .swap, .x, .segmented button, .askbtn):focus-visible { border-radius: 99px; } .strip button:focus-visible { border-radius: 20px; outline-offset: -3px; } .type:focus-visible { border-radius: 18px; }
+
+/* ---------- Calendar ---------- */
+.datebtn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 50px; margin-top: 6px; padding: 10px 14px; text-align: left; font-size: 1.0625rem; font-weight: 400; background: var(--bg); border: 1.5px solid var(--edge); border-radius: var(--r); }
+.datebtn .icon { color: var(--link); } .datebtn small { margin-left: auto; font-size: .875rem; color: var(--ink-2); }
+.cal { position: absolute; inset: auto; margin: 0; width: 356px; padding: 12px; z-index: 60; overscroll-behavior: contain; transform-origin: var(--ox, 50%) var(--oy, 0%); }
+.cal::backdrop { background: none; }
+.cal header { display: flex; align-items: center; gap: 8px; padding: 0 0 8px 8px; } .cal h2 { flex: 1; margin: 0; font-size: 1.375rem; white-space: nowrap; }
+.cal .x { margin: 0; color: var(--ink); } .cal .x:disabled { opacity: .35; } .cal .prev .icon { rotate: 0deg; } .cal .next .icon { rotate: 180deg; }
+.cal .week, .cal .days { display: grid; grid-template-columns: repeat(7, 1fr); justify-items: center; } .cal .week { font-size: .8125rem; font-weight: 600; color: var(--ink-2); padding-bottom: 4px; }
+/* Months sit side by side in a native scroller, so a swipe follows the finger at full frame rate. */
+.months { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; } .months::-webkit-scrollbar { display: none; }
+.cal .days { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; grid-template-rows: repeat(6, 44px); padding-block: 4px; content-visibility: auto; contain-intrinsic-size: 330px 272px; }
+.cal .days button { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 1.0625rem; font-variant-numeric: tabular-nums; touch-action: pan-x; }
+.cal .days button:disabled { color: var(--ink-2); opacity: .5; } .cal .days [aria-current=date] { color: var(--link); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--link); }
+.cal .days button:active { transform: scale(.86); transition-duration: .08s; background: var(--g-hover); }
+.cal .days [aria-pressed=true] { background: var(--mine) !important; color: var(--on-mine); font-weight: 700; box-shadow: inset 0 0 0 1px #0000001a, inset 0 1.5px 1px -.5px #fffc, 0 3px 10px #f4b40066; }
+.cal .days button:focus-visible { border-radius: 50%; outline-offset: -1px; } .cal .grab { display: none; }
+@media (hover: hover) { .cal .days button:not(:disabled):hover { background: var(--g-hover); } }
+
+/* Dialogs grow from where they were called. Leaving is quicker than arriving, and the page can be used again at once. */
+dialog { opacity: 0; transform: scale(.9); transition: opacity .14s, transform .16s ease-in, overlay .16s allow-discrete, display .16s allow-discrete; }
+dialog[open] { opacity: 1; transform: none; transition: opacity .12s, transform .38s var(--smooth), overlay .38s allow-discrete, display .38s allow-discrete; }
+@starting-style { dialog[open] { opacity: 0; transform: scale(.9); } }
+dialog:not([open]) { pointer-events: none; }
+dialog::backdrop { background: #0a1c3d59; opacity: 0; transition: opacity .2s, overlay .2s allow-discrete, display .2s allow-discrete; } dialog[open]::backdrop { opacity: 1; } @starting-style { dialog[open]::backdrop { opacity: 0; } }
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 900px) {
+  .tabs, .buybar { inset: auto 12px calc(10px + env(safe-area-inset-bottom)); max-width: 460px; margin-inline: auto; border: 0; border-radius: 99px; background: var(--g-bar); box-shadow: var(--g-rim), var(--g-lift); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+  .tabs { padding: 4px; } .tabs a { position: relative; min-height: 54px; border-radius: 99px; color: var(--ink); } .tabs a:active { transform: scale(.93); transition-duration: .08s; }
+  .tabs a[aria-current] .icon { fill: currentColor; fill-opacity: .22; } .tabs .icon { transition: transform .45s var(--spring); } .tabs a[aria-current] .icon { transform: scale(1.06); }
+  .tabs::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--n, 5)); border-radius: 99px; background: var(--g-lens); box-shadow: 0 2px 8px #0a1c3d24, inset 0 0 0 1px var(--g-line); transform: translateX(calc(var(--i, 0) * 100%)); transition: transform .45s var(--spring); }
+  .tabs { grid-template-columns: repeat(var(--n, 5), 1fr); }
+  .buybar { padding: 8px 8px 8px 22px; animation: float-in .4s var(--smooth); } @keyframes float-in { from { transform: translateY(80px); } }
+  /* It sits on the glass header, so it has no blur of its own */
+  .askbtn { background: #6b7a9026; box-shadow: var(--g-rim); } .home .askbtn { background: #ffffff24; color: #fff; box-shadow: inset 0 0 0 1px #ffffff33; } .askbtn:active { transform: scale(.955); transition-duration: .08s; }
+}
+@media (min-width: 901px) { .askbtn { background: var(--g-bar); color: var(--ink); box-shadow: var(--g-rim), var(--g-lift); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); } .askbtn:active { transform: scale(.955); transition-duration: .08s; } }
+@media (max-width: 560px) {
+  /* The calendar is a sheet within reach of the thumb. Drag its top edge down to close. */
+  .cal { position: fixed; inset: auto 8px calc(8px + env(safe-area-inset-bottom)) !important; width: auto; max-width: none; max-height: none; border-radius: 34px; padding: 8px 14px 14px; transform: translateY(calc(100% + 40px)); opacity: 1; }
+  .cal[open] { transform: translateY(var(--drag, 0px)); opacity: 1; } @starting-style { .cal[open] { transform: translateY(calc(100% + 40px)); opacity: 1; } }
+  .cal::backdrop { background: #0a1c3d40; } .cal .grab { display: block; width: 36px; height: 5px; border-radius: 9px; background: var(--edge); margin: 0 auto 8px; } .cal .handle { touch-action: none; cursor: grab; }
+  .cal.dragging { transition: none; } html:has(.cal[open]) { overflow: hidden; }
+  .cal .days { grid-template-rows: repeat(6, 46px); } .cal .days button { width: min(46px, 100%); height: auto; aspect-ratio: 1; align-self: center; }
+  .page .chips, .types { padding-block: 4px 12px; margin-block: -4px -4px; } .strip { margin-block: 6px 4px; }
+  .segmented { display: grid; }
+}
+
+@media (max-width: 359px) { .cal header { gap: 4px; padding-left: 4px; } .cal h2 { font-size: 1.125rem; } }
+
+/* ---------- When glass is not wanted or not possible: solid surfaces ---------- */
+.solid { --g-bar: var(--bg); --g-sheet: var(--bg); --blur: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --g-bar: var(--bg) !important; --g-sheet: var(--bg) !important; } }
+@media (prefers-reduced-transparency: reduce) { :root { --g-bar: var(--bg) !important; --g-sheet: var(--bg) !important; --blur: none; } .home .top::before { opacity: 1; background: #0a1c3d; } }
+@media (prefers-contrast: more) { :root { --g-bar: var(--bg) !important; --g-sheet: var(--bg) !important; --blur: none; --g-line: var(--ink) !important; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { transition: none !important; animation: none !important; } }
+.tabs.none::before { opacity: 0; }
+@media (max-width: 300px) { .tabs { inset-inline: 4px; padding: 2px; } .tabs a { letter-spacing: -.03em; } .tabs::before { inset: 2px auto 2px 2px; width: calc((100% - 4px) / var(--n, 5)); } }
