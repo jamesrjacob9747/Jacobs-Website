@@ -24,7 +24,7 @@
 .top, .toast, dialog { -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
 .top { background: var(--g-bar); border-bottom-color: var(--g-line); }
 /* Home: clear over the banner, then a deeper blue once the page moves, so the words stay readable over anything. */
-.home .top { --ink: #fff; --link: #fff; --logo-blue: #8db6f2; --panel: #ffffff1f; background: none; border-bottom-color: #ffffff24; transition: border-color .2s; }
+.home .top { --ink: #fff; --link: #fff; --logo-blue: #8db6f2; --logo-red: #ff5a6e; --panel: #ffffff1f; background: none; border-bottom-color: #ffffff24; transition: border-color .2s; }
 .home .top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0a1c3dc7; opacity: .12; transition: opacity .25s; } .home.moved .top::before { opacity: 1; } .home:not(.moved) .top { -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
 dialog { background: var(--g-sheet); border-radius: 28px; box-shadow: var(--g-rim), var(--g-lift); }
 .toast { border-radius: 24px; box-shadow: var(--g-lift); transition: opacity .2s, transform .4s var(--spring), visibility .2s; }
@@ -54,7 +54,7 @@ dialog { background: var(--g-sheet); border-radius: 28px; box-shadow: var(--g-ri
 
 .strip { gap: 8px; padding-block: 4px 10px; margin-block: 16px 10px; } .strip button { border-radius: 20px; background-color: var(--g-inline); box-shadow: var(--g-rim); }
 .type { background: var(--g-inline); border-color: transparent; border-radius: 18px; box-shadow: var(--g-rim); } .type[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--press); }
-.amen li { border-radius: 99px; padding: 6px 16px 6px 6px; } .amen .icon { box-sizing: border-box; width: 36px; height: 36px; padding: 8px; border-radius: 50%; color: var(--link); background: var(--g-inline); box-shadow: var(--g-rim); }
+.amen li { border-radius: 18px; padding: 8px 14px 8px 8px; } .amen .icon { box-sizing: border-box; flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 50%; color: var(--link); background: var(--g-inline); box-shadow: var(--g-rim); }
 
 .tile { border-radius: 16px !important; background-image: linear-gradient(#ffffff38, #fff0 60%); box-shadow: inset 0 0 0 1px #ffffff24, inset 0 1.5px 1px -.5px #ffffffa6, 0 6px 16px #1b4f9c40; }
 
@@ -134,3 +134,7 @@ dialog::backdrop { background: #0a1c3d59; opacity: 0; transition: opacity .2s, o
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after, ::backdrop { transition: none !important; animation: none !important; } }
 .tabs.none::before { opacity: 0; }
 @media (max-width: 300px) { .tabs { inset-inline: 4px; padding: 2px; } .tabs a { letter-spacing: -.03em; } .tabs::before { inset: 2px auto 2px 2px; width: calc((100% - 4px) / var(--n, 5)); } }
+/* Bus features: even rows, four across on a wide screen, two on phones, one on the narrowest */
+@media (max-width: 760px) { .amen { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .amen li { gap: 8px; padding: 8px; font-size: .875rem; } .amen li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 300px) { .amen { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 901px) and (max-width: 1120px) { .about .amen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

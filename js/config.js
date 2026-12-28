@@ -51,7 +51,7 @@ window.CONFIG = {
   amenities: [
     { icon: 'snow', label: 'Air conditioning', sure: true }, { icon: 'bed', label: 'Full-length berths', sure: true }, { icon: 'pin', label: 'Live tracking', sure: true },
     { icon: 'plug', label: 'Charging point', sure: true }, { icon: 'blanket', label: 'Blanket', sure: true }, { icon: 'drop', label: 'Water bottle', sure: true },
-    { icon: 'camera', label: 'CCTV in some coaches', sure: true, some: 'CCTV cameras' }, { icon: 'lamp', label: 'Reading light' }
+    { icon: 'camera', label: 'CCTV in some coaches', sure: true, some: 'CCTV cameras' }, { icon: 'lamp', label: 'Reading light', sure: true }
   ],
   // Real ratings and reviews only. While both lists are empty the section is hidden on the live site.
   // ratings: { source: 'Google', score: 4.5, count: 120, url: 'https://...' }   reviews: { text, name, trip, stars }. Leave stars out when the passenger gave none.
